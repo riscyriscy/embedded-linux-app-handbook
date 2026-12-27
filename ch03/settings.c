@@ -93,8 +93,15 @@ int main(int argc, char **argv)
     struct settings s;
 
     if (argc == 3 && strcmp(argv[1], "set-rate") == 0) {
+        char *end;
+        errno = 0;
+        long hz = strtol(argv[2], &end, 10);
+        if (end == argv[2] || *end != '\0' || errno || hz < 1 || hz > 1000) {
+            fprintf(stderr, "usage: settings set-rate 1..1000\n");
+            return 2;
+        }
         load(path, backup, &s);
-        s.sample_hz = (uint32_t)strtoul(argv[2], NULL, 10);
+        s.sample_hz = (uint32_t)hz;
         CHECK(save(path, backup, s));
         return 0;
     }

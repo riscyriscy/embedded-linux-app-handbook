@@ -35,10 +35,17 @@ int main(int argc, char **argv)
         fprintf(stderr, "usage: i2c /dev/i2c-N ADDRESS\n");
         return 2;
     }
+    char *end;
+    errno = 0;
+    long addr = strtol(argv[2], &end, 0);      /* 72 or 0x48 */
+    if (end == argv[2] || *end != '\0' || errno ||
+        addr < 0x08 || addr > 0x77) {
+        fprintf(stderr, "i2c: the address is 0x08 to 0x77\n");
+        return 2;
+    }
     int fd = CHECK(open(argv[1], O_RDWR | O_CLOEXEC));
-    uint16_t addr = (uint16_t)strtoul(argv[2], NULL, 0);
     uint8_t raw[2];
-    if (read_reg(fd, addr, 0x00, raw, 2) == -1)
+    if (read_reg(fd, (uint16_t)addr, 0x00, raw, 2) == -1)
         die("i2c transfer");
     printf("temperature %d mC\n", milli_c(raw));
     return 0;

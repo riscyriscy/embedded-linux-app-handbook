@@ -7,11 +7,23 @@
 #define LISTEN_FD_START 3
 
 /* [listen_fds] */
+/* True if the variable holds one whole decimal number, stored in *out. */
+static int env_number(const char *name, long *out)
+{
+    const char *s = getenv(name);
+    if (!s)
+        return 0;
+    char *end;
+    errno = 0;
+    *out = strtol(s, &end, 10);
+    return end != s && *end == '\0' && errno == 0;
+}
+
 static int inherited_socket(void)
 {
-    const char *pid = getenv("LISTEN_PID");
-    const char *n = getenv("LISTEN_FDS");
-    if (!pid || !n || atoi(pid) != (int)getpid() || atoi(n) < 1)
+    long pid, n;
+    if (!env_number("LISTEN_PID", &pid) || pid != (long)getpid() ||
+        !env_number("LISTEN_FDS", &n) || n < 1)
         return -1;
     return LISTEN_FD_START;             /* the first passed descriptor */
 }

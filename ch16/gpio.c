@@ -25,6 +25,19 @@ static void set_line(int fd, int on)
 }
 /* [/request] */
 
+/* A line offset from the command line, below the chip's line count. */
+static unsigned line_offset(const char *s, unsigned lines)
+{
+    char *end;
+    errno = 0;
+    long v = strtol(s, &end, 10);
+    if (end == s || *end != '\0' || errno || v < 0 || v >= (long)lines) {
+        fprintf(stderr, "gpio: '%s' is not a line from 0 to %u\n", s, lines - 1);
+        exit(2);
+    }
+    return (unsigned)v;
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 4) {
@@ -36,9 +49,9 @@ int main(int argc, char **argv)
     CHECK(ioctl(chip, GPIO_GET_CHIPINFO_IOCTL, &info));
     printf("%s: %s, %u lines\n", info.name, info.label, info.lines);
 
-    int led = request_line(chip, (unsigned)atoi(argv[2]),
+    int led = request_line(chip, line_offset(argv[2], info.lines),
                            GPIO_V2_LINE_FLAG_OUTPUT);
-    int btn = request_line(chip, (unsigned)atoi(argv[3]),
+    int btn = request_line(chip, line_offset(argv[3], info.lines),
                            GPIO_V2_LINE_FLAG_INPUT |
                            GPIO_V2_LINE_FLAG_EDGE_FALLING |
                            GPIO_V2_LINE_FLAG_BIAS_PULL_UP);
