@@ -30,6 +30,18 @@ static void take_instance_lock(const char *path)
 /* [/lock] */
 
 /* [parse] */
+/* The whole text must be a number from min to max. */
+static int number(const char *s, long min, long max, int *out)
+{
+    char *end;
+    errno = 0;
+    long v = strtol(s, &end, 10);
+    if (end == s || *end != '\0' || errno || v < min || v > max)
+        return -1;
+    *out = (int)v;
+    return 0;
+}
+
 /* Reads "key=value" lines into *out. On any error *out is left unchanged. */
 static int load_config(const char *path, struct config *out)
 {
@@ -40,17 +52,21 @@ static int load_config(const char *path, struct config *out)
     }
     struct config c = { .sample_hz = 100, .name = "gateway" };
     char line[128];
-    int number = 0, errors = 0;
+    int count = 0, errors = 0;
     while (fgets(line, sizeof line, f)) {
-        number++;
-        if (line[0] == '#' || line[0] == '\n')
+        count++;
+        line[strcspn(line, "\r\n")] = '\0';
+        if (line[0] == '#' || line[0] == '\0')
             continue;
-        if (sscanf(line, "sample_hz=%d", &c.sample_hz) == 1 &&
-            c.sample_hz >= 1 && c.sample_hz <= 1000)
+        if (strncmp(line, "sample_hz=", 10) == 0 &&
+            number(line + 10, 1, 1000, &c.sample_hz) == 0)
             continue;
-        if (sscanf(line, "name=%31s", c.name) == 1)
+        size_t len = strncmp(line, "name=", 5) == 0 ? strlen(line + 5) : 0;
+        if (len > 0 && len < sizeof c.name) {
+            memcpy(c.name, line + 5, len + 1);
             continue;
-        fprintf(stderr, "<3>%s:%d: bad line\n", path, number);
+        }
+        fprintf(stderr, "<3>%s:%d: bad line\n", path, count);
         errors++;
     }
     fclose(f);

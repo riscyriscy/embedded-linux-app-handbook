@@ -34,6 +34,17 @@ static int listen_ctl(void)
 /* [/listen] */
 
 /* [serve] */
+/* The whole text must be a number from 1 to 1000. */
+static int parse_rate(const char *s, int *rate)
+{
+    char *end;
+    long v = strtol(s, &end, 10);
+    if (end == s || *end != '\0' || v < 1 || v > 1000)
+        return -1;
+    *rate = (int)v;
+    return 0;
+}
+
 static void serve(void)
 {
     int rate = 100, lfd = listen_ctl();
@@ -53,7 +64,8 @@ static void serve(void)
             int v;
             if (strcmp(req, "status") == 0)
                 snprintf(rsp, sizeof rsp, "ok rate=%d", rate);
-            else if (sscanf(req, "rate %d", &v) == 1 && v > 0 && v <= 1000) {
+            else if (strncmp(req, "rate ", 5) == 0 &&
+                     parse_rate(req + 5, &v) == 0) {
                 if (who.uid != 0 && who.uid != geteuid())
                     snprintf(rsp, sizeof rsp, "error not permitted");
                 else

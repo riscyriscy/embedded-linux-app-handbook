@@ -1,0 +1,15 @@
+$ cmake -S gateway -B build-gw -DCMAKE_INSTALL_PREFIX=/usr
+$ cmake --build build-gw
+$ DESTDIR=$PWD/stage cmake --install build-gw > /dev/null
+$ find stage -type f | sort
+stage/usr/bin/acqd
+stage/usr/bin/gwctl
+stage/usr/bin/logd
+stage/usr/bin/netd
+stage/usr/lib/systemd/system/gateway-acqd.service
+stage/usr/lib/systemd/system/gateway-logd.service
+stage/usr/lib/systemd/system/gateway-netd.service
+stage/usr/lib/sysusers.d/gateway.conf
+# systemd-sysusers --root=$PWD/stage
+Creating group 'gateway' with GID 999.
+Creating user 'gateway' (Sensor gateway) with UID 999 and GID 999.

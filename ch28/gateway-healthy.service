@@ -1,0 +1,11 @@
+[Unit]
+Description=Confirm this system image once the gateway works
+Requires=gateway-acqd.service
+After=gateway-acqd.service gateway-logd.service gateway-netd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/gateway-healthy
+
+[Install]
+WantedBy=multi-user.target

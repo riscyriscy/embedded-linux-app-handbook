@@ -56,6 +56,15 @@ static char *put_num(char *p, uint64_t v, int width)
     return p;
 }
 
+static char *put_long(char *p, long v)
+{
+    if (v < 0) {
+        *p++ = '-';
+        return put_num(p, -(uint64_t)v, 1);
+    }
+    return put_num(p, (uint64_t)v, 1);
+}
+
 static void dump(int fd)
 {
     unsigned end = atomic_load(&head);
@@ -67,8 +76,8 @@ static void dump(int fd)
         *p++ = '.';
         p = put_num(p, e->t_us % 1000000u, 6);
         p = put(put(p, " "), e->what);
-        p = put_num(put(p, " a="), (uint64_t)e->a, 1);
-        p = put_num(put(p, " b="), (uint64_t)e->b, 1);
+        p = put_long(put(p, " a="), e->a);
+        p = put_long(put(p, " b="), e->b);
         *p++ = '\n';
         if (write(fd, line, (size_t)(p - line)) < 0)
             return;

@@ -1,6 +1,7 @@
 /* Network service: sends one summary each second to a server. */
 #define _GNU_SOURCE
 #include <arpa/inet.h>
+#include <netinet/tcp.h>
 #include <signal.h>
 #include <sys/socket.h>
 #include <sys/time.h>
@@ -17,6 +18,9 @@ static int dial(const char *ip, int port)
     inet_pton(AF_INET, ip, &a.sin_addr);
     struct timeval limit = { .tv_sec = 1 };
     setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &limit, sizeof limit);
+    unsigned unacked_ms = 10000;    /* give up on data that is never acked */
+    setsockopt(fd, IPPROTO_TCP, TCP_USER_TIMEOUT, &unacked_ms,
+               sizeof unacked_ms);
     if (connect(fd, (struct sockaddr *)&a, sizeof a) == -1) {
         close(fd);
         return -1;

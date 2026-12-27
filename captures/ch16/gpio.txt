@@ -1,0 +1,8 @@
+# sh ch16/gpio_sim.sh ./build/ch16/gpio 0
+gpiochip0: gpio-sim.0:node0, 8 lines
+press 1 at 4024862332 ns
+press 2 at 4028592005 ns
+press 3 at 4029728446 ns
+# sh ch16/gpio_sim.sh ./build/ch16/gpio 5
+gpiochip0: gpio-sim.0:node0, 8 lines
+press 1 at 7108545138 ns

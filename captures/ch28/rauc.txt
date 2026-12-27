@@ -1,0 +1,9 @@
+$ rauc bundle --cert=cert.pem --key=key.pem content gateway-1.1.raucb
+Creating 'verity' format bundle
+$ rauc info --keyring=cert.pem gateway-1.1.raucb
+Verified inline signature by 'CN = Gateway test signing'
+Compatible:     'gateway-pi5'
+Version:        '1.1'
+Bundle Format:  verity
+$ rauc info --keyring=other.pem gateway-1.1.raucb
+signature verification failed: Verify error: self-signed certificate

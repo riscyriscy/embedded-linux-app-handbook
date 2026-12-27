@@ -31,6 +31,7 @@ static struct ring *ring_create(const char *name)
     close(fd);                              /* the mapping stays */
     CHECK(sem_init(&r->ready, 1, 0));       /* 1: shared between processes */
     r->version = 1;
+    atomic_thread_fence(memory_order_release);
     r->magic = RING_MAGIC;                  /* last: marks it as ready */
     return r;
 }

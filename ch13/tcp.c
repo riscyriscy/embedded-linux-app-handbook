@@ -88,6 +88,7 @@ static int connect_within(const char *host, const char *port, int ms)
 static void tune(int fd)
 {
     int on = 1, idle = 10, interval = 5, probes = 3;
+    unsigned unacked_ms = 25000;    /* idle + interval * probes */
     struct timeval limit = { .tv_sec = 2 };
     setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &limit, sizeof limit);
     setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &limit, sizeof limit);
@@ -96,6 +97,8 @@ static void tune(int fd)
     setsockopt(fd, IPPROTO_TCP, TCP_KEEPIDLE, &idle, sizeof idle);
     setsockopt(fd, IPPROTO_TCP, TCP_KEEPINTVL, &interval, sizeof interval);
     setsockopt(fd, IPPROTO_TCP, TCP_KEEPCNT, &probes, sizeof probes);
+    setsockopt(fd, IPPROTO_TCP, TCP_USER_TIMEOUT, &unacked_ms,
+               sizeof unacked_ms);
 }
 /* [/options] */
 

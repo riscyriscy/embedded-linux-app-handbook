@@ -1,0 +1,5 @@
+config BR2_PACKAGE_GATEWAY
+	bool "gateway"
+	depends on BR2_TOOLCHAIN_USES_GLIBC # sem_clockwait
+	help
+	  Sensor gateway services.

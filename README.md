@@ -3,7 +3,9 @@
 Examples for The Embedded Linux Application Handbook by C. Paul Gordon.
 Each `chNN/` directory holds the listings of that chapter, `gateway/` holds the
 sensor gateway that runs through the book, and `captures/` holds the output
-printed in the book.
+printed in the book. `ch28/` holds the Yocto recipe, the Buildroot external tree,
+the RAUC files and the image health check, and `gateway/CMakeLists.txt` holds the
+install rules that the recipe and the package use.
 
 ## Build
 
@@ -19,11 +21,15 @@ the cross build. The two warnings from `ch25/bugs.c` are deliberate errors.
 Some programs create objects in `/dev/shm`, `/dev/mqueue` and `/tmp`. The
 tracing scripts in `ch27/` and the privilege examples need root. The hardware
 examples in `ch16/` and `ch19/watchdog.c` need a board with the devices.
-The exception is `ch16/serial.c`, which needs no board, and `ch16/lines.c`, which
-needs only the module from https://github.com/freemed/tty0tty.
+The exceptions are `ch16/serial.c`, which needs no board, `ch16/lines.c`, which
+needs only the module from https://github.com/freemed/tty0tty, and `ch16/gpio.c`,
+which `ch16/gpio_sim.sh` runs on the kernel's simulated chip (`gpio-sim`).
+The Yocto and Buildroot files in `ch28/` need those build systems and have not
+been built with them.
 The tracing example in `ch19/marker-trace.sh` changes the kernel's Ftrace settings.
 Opening the watchdog can reset the board.
 
 The captures were made on a virtual machine with two CPUs running Linux 6.18,
-except `captures/ch16/tnt.txt` and `pace.txt`, made on Linux 7.0 under QEMU.
+except `captures/ch16/tnt.txt`, `pace.txt` and `gpio.txt`, made on Linux 7.0
+under QEMU.
 None was made on a Raspberry Pi 5.

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Marks the running image good once the gateway has worked for a while.
+# Exit status 0: marked good. 1: not healthy, so the slot stays unconfirmed.
+wait_s=${1:-60}
+
+samples() {
+    timeout 5 gwctl status | sed -n 's/^ok .*samples=\([0-9]*\).*/\1/p'
+}
+
+first=$(samples)
+sleep "$wait_s"
+second=$(samples)
+
+[ -n "$first" ] && [ -n "$second" ] && [ "$second" -gt "$first" ] || exit 1
+systemctl is-active --quiet gateway-logd gateway-netd || exit 1
+rauc status mark-good
