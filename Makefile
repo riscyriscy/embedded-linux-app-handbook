@@ -7,13 +7,16 @@ SRC     := $(wildcard ch*/*.c gateway/*.c)
 ifneq ($(findstring aarch64,$(CC)),)
 SRC     := $(filter-out %_sdbus.c,$(SRC))
 endif
+SRC     := $(filter-out ch19/log.c,$(SRC))       # part of logdemo
 BIN     := $(SRC:%.c=$(BUILD)/%)
 
 all: $(BIN)
 
+$(BUILD)/ch19/logdemo: ch19/log.c ch19/log.h
+
 $(BUILD)/%: %.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
+	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^) $(LDLIBS)
 
 $(BUILD)/%_sdbus: %_sdbus.c
 	@mkdir -p $(dir $@)

@@ -65,9 +65,15 @@ static int connect_within(const char *host, const char *port, int ms)
         struct pollfd w = { .fd = fd, .events = POLLOUT };
         int err = 0;
         socklen_t len = sizeof err;
-        if (errno == EINPROGRESS && poll(&w, 1, ms) == 1 &&
-            getsockopt(fd, SOL_SOCKET, SO_ERROR, &err, &len) == 0 && err == 0)
-            break;
+        if (errno == EINPROGRESS) {
+            int ready = poll(&w, 1, ms);
+            if (ready == 1 &&
+                getsockopt(fd, SOL_SOCKET, SO_ERROR, &err, &len) == 0 &&
+                err == 0)
+                break;
+            if (ready == 0)
+                errno = ETIMEDOUT;      /* poll leaves errno alone here */
+        }
         if (err)
             errno = err;
         close(fd);

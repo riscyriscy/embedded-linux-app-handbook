@@ -5,6 +5,7 @@
 #include <signal.h>
 #include <sys/file.h>
 #include <sys/signalfd.h>
+#include <time.h>
 #include <unistd.h>
 #include "../common/check.h"
 #include "../common/notify.h"
@@ -61,6 +62,17 @@ static int load_config(const char *path, struct config *out)
 /* [/parse] */
 
 /* [main] */
+/* A unit of Type=notify-reload needs the time the reload began. */
+static void notify_reloading(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    char state[64];
+    snprintf(state, sizeof state, "RELOADING=1\nMONOTONIC_USEC=%lld",
+             (long long)t.tv_sec * 1000000 + t.tv_nsec / 1000);
+    notify(state);
+}
+
 int main(int argc, char **argv)
 {
     const char *conf = argc > 1 ? argv[1] : "/etc/gateway.conf";
@@ -89,7 +101,7 @@ int main(int argc, char **argv)
         CHECK(read(sfd, &si, sizeof si));
         if (si.ssi_signo != SIGHUP)
             break;
-        notify("RELOADING=1");
+        notify_reloading();
         if (load_config(conf, &cfg) == 0)
             fprintf(stderr, "<6>reloaded: %s at %d Hz\n",
                     cfg.name, cfg.sample_hz);

@@ -70,8 +70,9 @@ static int save(const char *path, const char *backup, struct settings s)
         return -1;
     }
     close(fd);
-    /* Keep the last good copy, then put the new one in its place. */
-    if (rename(path, backup) == -1 && errno != ENOENT)
+    /* Keep the current file as the backup only if it passes the checks. */
+    struct settings old;
+    if (load_one(path, &old) == 0 && rename(path, backup) == -1)
         return -1;
     if (rename(tmp, path) == -1)
         return -1;

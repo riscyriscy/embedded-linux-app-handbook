@@ -1,4 +1,4 @@
-/* log.h in use. SIGUSR1 turns debug messages on and off. */
+/* The log module in use. SIGUSR1 turns debug messages on and off. */
 #define _GNU_SOURCE
 #include <errno.h>
 #include <unistd.h>

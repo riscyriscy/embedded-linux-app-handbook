@@ -50,13 +50,24 @@ static void control(int lfd, int timer, struct ring *a, struct ring *b)
     ssize_t n = recv(c, req, sizeof req - 1, 0);
     if (n > 0) {
         req[n] = '\0';
-        int hz;
-        if (sscanf(req, "rate %d", &hz) == 1 && hz >= 1 && hz <= 1000)
-            set_rate(timer, hz);
-        snprintf(rsp, sizeof rsp,
-                 "ok rate=%d samples=%u errors=%u dropped=%u/%u",
-                 rate_hz, seq, read_errors,
-                 atomic_load(&a->dropped), atomic_load(&b->dropped));
+        const char *bad = NULL;
+        if (strncmp(req, "rate ", 5) == 0) {
+            char *end;
+            long hz = strtol(req + 5, &end, 10);
+            if (end != req + 5 && *end == '\0' && hz >= 1 && hz <= 1000)
+                set_rate(timer, (int)hz);
+            else
+                bad = "error rate is 1 to 1000";
+        } else if (strcmp(req, "status") != 0) {
+            bad = "error unknown command";
+        }
+        if (bad)
+            snprintf(rsp, sizeof rsp, "%s", bad);
+        else
+            snprintf(rsp, sizeof rsp,
+                     "ok rate=%d samples=%u errors=%u dropped=%u/%u",
+                     rate_hz, seq, read_errors,
+                     atomic_load(&a->dropped), atomic_load(&b->dropped));
         send(c, rsp, strlen(rsp), MSG_NOSIGNAL);
     }
     close(c);

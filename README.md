@@ -10,6 +10,7 @@ printed in the book.
     make
     make CC=aarch64-linux-gnu-gcc BUILD=build-arm64
 
+`ch19/logdemo` is built from two files, `logdemo.c` and `log.c`.
 `ch08/bus_sdbus.c` needs the libsystemd development package and is skipped in
 the cross build. The two warnings from `ch25/bugs.c` are deliberate errors.
 

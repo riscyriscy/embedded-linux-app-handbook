@@ -18,5 +18,5 @@ int main(int argc, char **argv)
     ssize_t n = CHECK(recv(fd, rsp, sizeof rsp - 1, 0));
     rsp[n] = '\0';
     puts(rsp);
-    return 0;
+    return strncmp(rsp, "ok", 2) == 0 ? 0 : 1;
 }

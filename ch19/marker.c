@@ -16,7 +16,9 @@ static void mark(const char *fmt, ...)
     va_start(ap, fmt);
     int n = vsnprintf(s, sizeof s, fmt, ap);
     va_end(ap);
-    if (marker >= 0 && write(marker, s, (size_t)n) < 0)
+    if (n >= (int)sizeof s)
+        n = sizeof s - 1;               /* n counts what did not fit, too */
+    if (marker >= 0 && n > 0 && write(marker, s, (size_t)n) < 0)
         marker = -1;                    /* tracing is a debugging aid only */
 }
 /* [/mark] */
