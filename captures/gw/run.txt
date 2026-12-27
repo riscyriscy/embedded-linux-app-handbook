@@ -1,0 +1,24 @@
+$ gwctl status
+ok rate=100 samples=270 errors=0 dropped=0/0
+$ gwctl "rate 250"
+ok rate=250 samples=270 errors=0 dropped=0/0
+$ gwctl status
+ok rate=250 samples=595 errors=0 dropped=0/0
+$ kill -TERM $(pidof acqd); sleep 1; kill -TERM $(pidof netd logd)
+<6>acqd ready at 100 Hz
+<6>acqd stopping after 595 samples
+<6>netd sent 4 summaries, lost 0
+<6>logd wrote 595 records, 2 flushes
+$ head -3 samples.csv
+742622160236,0,21025
+742632128828,1,21050
+742642145342,2,21075
+$ wc -l < samples.csv
+595
+# at the server
+listening on port 5510, IPv4
+received mean_milli_c=22171 n=101
+received mean_milli_c=21250 n=101
+received mean_milli_c=21697 n=147
+received mean_milli_c=21507 n=246
+client gone: closed

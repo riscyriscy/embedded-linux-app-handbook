@@ -1,0 +1,12 @@
+$ strace -e trace=openat,write,fsync,rename,close ./build/ch03/atomic_write app.conf "rate=250" 2>&1 | tail -9
+openat(AT_FDCWD, "app.conf.tmp", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 3
+write(3, "rate=250\n", 9)               = 9
+fsync(3)                                = 0
+close(3)                                = 0
+rename("app.conf.tmp", "app.conf")      = 0
+openat(AT_FDCWD, ".", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 3
+fsync(3)                                = 0
+close(3)                                = 0
++++ exited with 0 +++
+$ cat app.conf
+rate=250

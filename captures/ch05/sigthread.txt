@@ -1,0 +1,4 @@
+$ ./build/ch05/sigthread & sleep 0.2; kill $!; wait
+main received Terminated
+worker 1 finished
+worker 2 finished

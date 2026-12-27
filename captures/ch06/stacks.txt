@@ -1,0 +1,5 @@
+$ ./build/ch06/stacks
+ulimit -s      8192 KiB
+main thread    stack   8152 KiB, guard 0 KiB
+default        stack   8192 KiB, guard 4 KiB
+128 KiB asked  stack    128 KiB, guard 4 KiB

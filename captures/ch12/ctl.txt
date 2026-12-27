@@ -1,0 +1,10 @@
+$ ./build/ch12/ctl serve & sleep 0.2; ./build/ch12/ctl status; ./build/ch12/ctl "rate 250"; ./build/ch12/ctl reboot; ls -l /tmp/gateway.ctl; ss -xlp | grep gateway.ctl | cut -c1-60; kill $!
+listening
+uid 0 asked "status"
+ok rate=100
+uid 0 asked "rate 250"
+ok rate=250
+uid 0 asked "reboot"
+error unknown command
+srw------- 1 root root 0 Dec 26 21:13 /tmp/gateway.ctl
+u_seq LISTEN 0      4              /tmp/gateway.ctl 4743    

@@ -1,0 +1,27 @@
+$ strace -c /tmp/slow_io
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 99.97    0.044449          10      4400           write
+  0.03    0.000014           4         3           close
+  0.00    0.000000           0         1           read
+  0.00    0.000000           0         2           fstat
+  0.00    0.000000           0         8           mmap
+  0.00    0.000000           0         3           mprotect
+  0.00    0.000000           0         1           munmap
+  0.00    0.000000           0         1           brk
+  0.00    0.000000           0         2           pread64
+  0.00    0.000000           0         1         1 access
+  0.00    0.000000           0         1           execve
+  0.00    0.000000           0         1           arch_prctl
+  0.00    0.000000           0         1           set_tid_address
+  0.00    0.000000           0         3           openat
+  0.00    0.000000           0         1           set_robust_list
+  0.00    0.000000           0         1           prlimit64
+  0.00    0.000000           0         1           rseq
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.044463          10      4431         1 total
+$ strace -T -e trace=openat,write,close /tmp/slow_io 2>&1 | grep slow -A3
+openat(AT_FDCWD, "/tmp/slow.log", O_WRONLY|O_CREAT|O_TRUNC, 0644) = 3 <0.000040>
+write(3, "s", 1)                        = 1 <0.000026>
+write(3, "a", 1)                        = 1 <0.000019>
+write(3, "m", 1)                        = 1 <0.000110>

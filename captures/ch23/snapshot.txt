@@ -1,0 +1,2 @@
+$ ./snapshot
+published 1000000, last seen 1000000, torn 0, out of order 0

@@ -1,0 +1,2 @@
+$ ./build/ch12/passfd
+child read through descriptor 3: PRETTY_NAME="Ubuntu 24.04.5 LTS"

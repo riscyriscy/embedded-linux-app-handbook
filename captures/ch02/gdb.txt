@@ -1,0 +1,10 @@
+(gdb) target remote :2345
+(gdb) break parse_rate
+(gdb) continue
+Breakpoint 1, parse_rate (s=0x4000007f87ef "250") at ch02/hello.c:8
+8	    long v = strtol(s, &end, 10);
+(gdb) backtrace
+#0  parse_rate (s=0x4000007f87ef "250") at ch02/hello.c:8
+#1  main (argc=2, argv=0x4000007f7ea8) at ch02/hello.c:16
+(gdb) print s
+$1 = 0x4000007f87ef "250"

@@ -1,0 +1,4 @@
+$ ./build/ch04/deadline
+sleep 0.1: exit 0
+sleep 10: over 500 ms, killing it
+sleep 10: signal 9

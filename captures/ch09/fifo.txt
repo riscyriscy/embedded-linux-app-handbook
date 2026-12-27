@@ -1,0 +1,5 @@
+$ ./build/ch09/fifo
+writer with no reader: No such device or address
+first read: 6 bytes
+second read: 0 (end of file)
+write with no reader: Broken pipe

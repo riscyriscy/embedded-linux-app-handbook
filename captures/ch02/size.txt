@@ -1,0 +1,4 @@
+$ aarch64-linux-gnu-gcc -O2 -static -o hello-static ch02/hello.c
+$ stat -c "%8s %n" hello hello-static
+   76112 hello
+  634392 hello-static

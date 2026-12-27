@@ -1,0 +1,10 @@
+[Unit]
+Description=Socket of the activated example
+
+[Socket]
+ListenStream=/run/gateway/activated.sock
+SocketMode=0660
+SocketGroup=gateway
+
+[Install]
+WantedBy=sockets.target

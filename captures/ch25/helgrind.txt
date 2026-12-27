@@ -1,0 +1,10 @@
+$ valgrind --tool=helgrind build/ch07/counter 2>&1 | grep -A8 -m1 "Possible data race"
+==17245== Possible data race during read of size 8 at 0x10C078 by thread #3
+==17245== Locks held: none
+==17245==    at 0x109380: add_plain (counter.c:19)
+==17245==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==17245==    by 0x490F873: start_thread (pthread_create.c:447)
+==17245==    by 0x499C903: clone (clone.S:100)
+==17245== 
+==17245== This conflicts with a previous write of size 8 by thread #2
+==17245== Locks held: none

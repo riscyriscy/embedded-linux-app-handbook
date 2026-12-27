@@ -1,0 +1,7 @@
+$ aarch64-linux-gnu-gcc -O2 -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fPIE -pie -Wl,-z,relro,-z,now -o hello ch02/hello.c
+$ aarch64-linux-gnu-readelf -d hello | grep -E "BIND_NOW|FLAGS"
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
+$ aarch64-linux-gnu-readelf -lW hello | grep -E "GNU_STACK|GNU_RELRO"
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x00fd30 0x000000000001fd30 0x000000000001fd30 0x0002d0 0x0002d0 R   0x1

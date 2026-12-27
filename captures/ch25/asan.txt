@@ -1,0 +1,13 @@
+$ /tmp/bugs-asan uaf 2>&1 | head -12
+=================================================================
+==17230==ERROR: AddressSanitizer: heap-use-after-free on address 0x502000000010 at pc 0x55652362850c bp 0x7fff49aecd30 sp 0x7fff49aecd20
+READ of size 4 at 0x502000000010 thread T0
+    #0 0x55652362850b in use_after_free ch25/bugs.c:18
+    #1 0x55652362850b in main ch25/bugs.c:36
+    #2 0x7fc4bca2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #3 0x7fc4bca2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x556523628244 in _start (/tmp/bugs-asan+0x1244) (BuildId: bc494ecbcfd82c05823602f967dea2f4c4081a75)
+
+0x502000000010 is located 0 bytes inside of 4-byte region [0x502000000010,0x502000000014)
+freed by thread T0 here:
+    #0 0x7fc4bcefc4d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52

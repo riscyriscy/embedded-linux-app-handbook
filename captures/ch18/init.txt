@@ -1,0 +1,6 @@
+$ export DAEMON=$PWD/build/gateway/acqd PIDFILE=/tmp/acqd.pid; sh ch18/gateway.init start; sleep 0.2; sh ch18/gateway.init status; ./build/gateway/gwctl status; sh ch18/gateway.init stop; sh ch18/gateway.init status
+started
+running
+ok rate=100 samples=20 errors=0 dropped=0/0
+stopped
+not running

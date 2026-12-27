@@ -1,0 +1,15 @@
+[Unit]
+Description=Sensor gateway: logger
+Wants=gateway-acqd.service
+After=gateway-acqd.service
+
+[Service]
+Type=notify
+ExecStart=/usr/local/bin/logd /var/lib/gateway/samples.csv
+User=gateway
+Group=gateway
+StateDirectory=gateway
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

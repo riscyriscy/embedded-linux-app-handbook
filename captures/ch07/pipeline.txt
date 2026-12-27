@@ -1,0 +1,4 @@
+$ ./build/ch07/pipeline
+consumer 1: 100 items
+consumer 2: 100 items
+sum 20100, expected 20100

@@ -1,0 +1,5 @@
+$ ./build/ch01/errors
+open failed: errno 2, No such file or directory
+the file is missing, use the built-in defaults
+/dev/null opened as descriptor 3
+write after close: Bad file descriptor

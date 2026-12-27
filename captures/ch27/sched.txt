@@ -1,0 +1,16 @@
+$ sched-trace.sh build/ch22/inversion
+$ sched-filter.sh
+1521.338201  low(89) -> inversion(69)
+1521.338214  high(69) -> low(89)
+1521.338264  low(89) -> medium(79)
+1521.538365  medium(79) -> low(89)
+1521.556163  low(89) -> high(69)
+1521.556199  high(69) -> low(89)
+1521.556212  low(89) -> swapper/0(120)
+1521.558452  low(89) -> high(69)
+1521.558475  high(69) -> inversion(49)
+1521.558508  medium(79) -> low(69)
+1521.576454  low(89) -> high(69)
+1521.576499  high(69) -> medium(79)
+1521.776572  medium(79) -> low(89)
+1521.776590  low(89) -> kworker/0:3(120)

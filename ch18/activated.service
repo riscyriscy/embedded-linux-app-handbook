@@ -1,0 +1,7 @@
+[Unit]
+Description=Activated example
+
+[Service]
+Type=notify
+ExecStart=/usr/local/bin/activated
+User=gateway

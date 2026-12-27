@@ -1,0 +1,9 @@
+$ ulimit -c unlimited
+$ ./crash
+Segmentation fault (core dumped)
+$ gdb -q -batch -ex bt ./crash core
+Program terminated with signal SIGSEGV, Segmentation fault.
+#0  0x000055ecf5f3a15c in scale (r=0x0, factor=10) at ch25/crash.c:9
+9	    return r->value * factor;           /* r may be NULL */
+#0  0x000055ecf5f3a15c in scale (r=0x0, factor=10) at ch25/crash.c:9
+#1  0x000055ecf5f3a1db in report (table=0x55ecf5f3cda0 <t>, n=2, wanted=3) at ch25/crash.c:18

@@ -1,0 +1,17 @@
+$ /tmp/counter-tsan 2>&1 | head -16
+==================
+WARNING: ThreadSanitizer: data race (pid=17235)
+  Read of size 8 at 0x55855f6d6078 by thread T2:
+    #0 add_plain ch07/counter.c:19 (counter-tsan+0x13d8) (BuildId: e46b227a3184dc857cd0e0c5e3c26af49cf25749)
+
+  Previous write of size 8 at 0x55855f6d6078 by thread T1:
+    #0 add_plain ch07/counter.c:19 (counter-tsan+0x13e7) (BuildId: e46b227a3184dc857cd0e0c5e3c26af49cf25749)
+
+  Location is global 'plain' of size 8 at 0x55855f6d6078 (counter-tsan+0x4078)
+
+  Thread T2 (tid=17239, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 run ch07/counter.c:58 (counter-tsan+0x1612) (BuildId: e46b227a3184dc857cd0e0c5e3c26af49cf25749)
+    #2 main ch07/counter.c:68 (counter-tsan+0x1759) (BuildId: e46b227a3184dc857cd0e0c5e3c26af49cf25749)
+
+  Thread T1 (tid=17238, running) created by main thread at:

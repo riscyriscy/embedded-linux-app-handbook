@@ -1,0 +1,2 @@
+$ ./build/ch09/capture
+status 0, output: Linux 6.18.44-fc-v5705

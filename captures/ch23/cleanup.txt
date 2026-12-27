@@ -1,0 +1,7 @@
+$ ./cleanup
+/tmp/name.txt: gateway-7
+/dev/null: failed
+/tmp/name.txt: gateway-7
+/dev/null: failed
+/tmp/name.txt: gateway-7
+/tmp/no-such-file: failed

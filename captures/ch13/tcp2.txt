@@ -1,0 +1,4 @@
+$ ./build/ch13/tcp serve & sleep 0.3; ./build/ch13/tcp send "rate=250"; sleep 0.3; kill $!
+listening on port 5510, IPv4
+received rate=250
+client gone: closed

@@ -1,0 +1,7 @@
+$ ./build/ch10/mq
+fifth send: Connection timed out
+priority 9: overtemperature
+priority 0: sample 1
+priority 0: sample 2
+priority 0: sample 3
+receive: Connection timed out

@@ -1,0 +1,15 @@
+$ ./bootcount
+start 1: normal mode
+$ ./bootcount
+start 2: normal mode
+$ ./bootcount
+start 3: normal mode
+$ ./bootcount
+start 4: too many failures, running in safe mode
+$ ./bootcount
+start 5: too many failures, running in safe mode
+$ rm starts                  # clear the counter by hand
+$ ./bootcount healthy
+start 1: normal mode
+$ cat starts                 # a healthy run leaves it at zero
+0

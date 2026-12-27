@@ -1,0 +1,9 @@
+$ perf record -q -o /tmp/hot.perf /tmp/hot
+checksum b8d4f14e
+$ perf report -i /tmp/hot.perf --stdio 2>/dev/null | grep -v "^#" | head -6
+    97.81%  hot      hot                   [.] crc_slow.constprop.0
+     2.08%  hot      hot                   [.] fill.constprop.0
+     0.03%  hot      [kernel.kallsyms]     [k] count_memcg_events
+     0.03%  hot      ld-linux-x86-64.so.2  [.] do_lookup_x
+     0.03%  hot      ld-linux-x86-64.so.2  [.] intel_check_word.constprop.0
+     0.03%  hot      ld-linux-x86-64.so.2  [.] update_active.constprop.0

@@ -1,0 +1,7 @@
+$ ./build/ch07/deadlock
+opposite order:
+rotate: second lock Connection timed out
+reload: second lock taken
+same order:
+rotate: second lock taken
+reload: second lock taken

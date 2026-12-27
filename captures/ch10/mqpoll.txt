@@ -1,0 +1,4 @@
+$ ./build/ch10/mqpoll
+got event 1
+got event 2
+got event 3

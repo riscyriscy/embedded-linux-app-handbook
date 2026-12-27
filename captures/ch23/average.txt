@@ -1,0 +1,7 @@
+$ ./average
+added 10, average 10
+added 20, average 15
+added 30, average 20
+added 40, average 30
+added 50, average 40
+added 60, average 50

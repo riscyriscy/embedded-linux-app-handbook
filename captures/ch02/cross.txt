@@ -1,0 +1,16 @@
+$ aarch64-linux-gnu-gcc -std=gnu17 -Wall -Wextra -O2 -g -o hello ch02/hello.c
+$ file -b hello | tr "," "\n"
+ELF 64-bit LSB pie executable
+ ARM aarch64
+ version 1 (SYSV)
+ dynamically linked
+ interpreter /lib/ld-linux-aarch64.so.1
+ BuildID[sha1]=42ceeda53d592ddf8087cae9f2dadc9055c3e528
+ for GNU/Linux 3.7.0
+ with debug_info
+ not stripped
+$ aarch64-linux-gnu-readelf -d hello | grep NEEDED
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-aarch64.so.1]
+$ QEMU_LD_PREFIX=/usr/aarch64-linux-gnu qemu-aarch64 ./hello 250
+hello from aarch64, rate 250 Hz

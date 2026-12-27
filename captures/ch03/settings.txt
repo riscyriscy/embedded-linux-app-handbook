@@ -1,0 +1,15 @@
+$ ./settings
+loaded from built-in defaults: gateway, 100 Hz, report every 10 s
+$ ./settings set-rate 250
+$ ./settings set-rate 500
+$ ./settings
+loaded from primary: gateway, 500 Hz, report every 10 s
+$ ls settings.*
+settings.bak
+settings.bin
+$ truncate -s 10 settings.bin
+$ ./settings
+loaded from backup: gateway, 250 Hz, report every 10 s
+$ dd if=/dev/urandom of=settings.bak bs=1 count=4 seek=12 conv=notrunc status=none
+$ ./settings
+loaded from built-in defaults: gateway, 100 Hz, report every 10 s

@@ -1,0 +1,18 @@
+#!/usr/bin/env bpftrace
+// Histogram of the time from wake-up to running, per thread name.
+tracepoint:sched:sched_wakeup
+{
+    @woken[args.pid] = nsecs;
+}
+
+tracepoint:sched:sched_switch
+/@woken[args.next_pid]/
+{
+    @usecs[args.next_comm] = hist((nsecs - @woken[args.next_pid]) / 1000);
+    delete(@woken[args.next_pid]);
+}
+
+END
+{
+    clear(@woken);
+}

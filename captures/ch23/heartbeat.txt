@@ -1,0 +1,6 @@
+$ ./heartbeat
+check 1: feed the watchdog
+no progress: sender
+check 2: withhold
+no progress: sender
+check 3: withhold

@@ -1,0 +1,15 @@
+$ perf stat -e task-clock,context-switches,page-faults /tmp/hot
+checksum b8d4f14e
+
+ Performance counter stats for '/tmp/hot':
+
+            870.52 msec task-clock                       #    0.999 CPUs utilized             
+                 2      context-switches                 #    2.297 /sec                      
+                78      page-faults                      #   89.602 /sec                      
+
+       0.871032693 seconds time elapsed
+
+       0.870711000 seconds user
+       0.000000000 seconds sys
+
+

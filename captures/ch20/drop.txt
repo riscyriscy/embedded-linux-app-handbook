@@ -1,0 +1,5 @@
+$ ./build/ch20/drop
+start          uid 0 gid 0
+bound port 502
+after drop     uid 65534 gid 65534
+listening as nobody

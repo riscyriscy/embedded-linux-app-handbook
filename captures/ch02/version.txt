@@ -1,0 +1,7 @@
+$ gcc -DAPP_VERSION="\"2.3.1-4-g9f1c2ab\"" -o version ch02/version.c
+$ ./version --version
+gateway 2.3.1-4-g9f1c2ab
+$ strings version | grep "^gateway "
+gateway 2.3.1-4-g9f1c2ab
+$ readelf -n version | grep "Build ID"
+    Build ID: b26b1591f8f5d55cd76573a8855f1d115e310b40

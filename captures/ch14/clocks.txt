@@ -1,0 +1,6 @@
+$ ./build/ch14/clocks
+REALTIME  1798319681 s
+MONOTONIC 946.2 s
+BOOTTIME  946.2 s
+50 cycles of 10 ms, relative sleep: 0.663 s
+50 cycles of 10 ms, absolute sleep: 0.500 s

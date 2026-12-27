@@ -1,0 +1,32 @@
+[Unit]
+Description=Sensor gateway: network reporting
+Wants=network-online.target gateway-acqd.service
+After=network-online.target gateway-acqd.service
+
+[Service]
+Type=notify
+ExecStart=/usr/local/bin/netd 192.0.2.10
+User=gateway
+Group=gateway
+Restart=on-failure
+
+# Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+ReadWritePaths=/dev/shm
+
+[Install]
+WantedBy=multi-user.target

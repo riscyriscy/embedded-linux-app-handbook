@@ -1,0 +1,5 @@
+$ ./build/ch01/syscall_cost
+function call                    0.5 ns
+clock_gettime (vDSO)            21.3 ns
+getppid (system call)           68.7 ns
+clock_gettime (system call)    106.6 ns

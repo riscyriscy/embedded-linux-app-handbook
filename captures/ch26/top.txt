@@ -1,0 +1,3 @@
+$ ps -L -o pid,tid,psr,pcpu,rss,comm -p 17324
+  PID   TID PSR %CPU   RSS COMMAND
+17324 17324   1  100  1292 hot

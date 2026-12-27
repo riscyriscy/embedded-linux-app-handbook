@@ -1,0 +1,7 @@
+$ ./build/ch13/tcp send "too early"; echo "exit $?"
+attempt 1: Connection refused, waiting 100 ms
+attempt 2: Connection refused, waiting 200 ms
+attempt 3: Connection refused, waiting 400 ms
+attempt 4: Connection refused, waiting 800 ms
+attempt 5: Connection refused, waiting 1600 ms
+exit 1

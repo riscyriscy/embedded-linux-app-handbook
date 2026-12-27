@@ -1,0 +1,7 @@
+$ build/ch21/latency
+SCHED_OTHER  mean   90.1 us  worst    826.1 us  over 100 us: 1524
+$ build/ch21/latency fifo
+SCHED_FIFO   mean   42.8 us  worst   2795.9 us  over 100 us: 71
+$ stress-ng --cpu 8 --timeout 40s --quiet & sleep 2; build/ch21/latency; build/ch21/latency fifo; wait
+SCHED_OTHER  mean  226.5 us  worst   6037.5 us  over 100 us: 362
+SCHED_FIFO   mean   14.0 us  worst     62.3 us  over 100 us: 0

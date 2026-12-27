@@ -1,0 +1,6 @@
+$ time /tmp/hot
+checksum b8d4f14e
+
+real	0m0.870s
+user	0m0.870s
+sys	0m0.000s

@@ -1,0 +1,8 @@
+$ ./build/ch19/ratelog 2>&1 | head -12
+<3>sensor read failed, attempt 1
+<3>sensor read failed, attempt 2
+<3>sensor read failed, attempt 3
+<3>37 similar messages suppressed
+<3>sensor read failed, attempt 41
+<3>38 similar messages suppressed
+<3>sensor read failed, attempt 80

@@ -1,0 +1,3 @@
+$ ./build/ch04/limits
+malloc failed at block 8: Cannot allocate memory
+opened 13 more descriptors, then: Too many open files

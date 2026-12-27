@@ -1,0 +1,2 @@
+$ ./active
+samples 20000, mean 22000

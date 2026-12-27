@@ -1,0 +1,12 @@
+$ service gw.conf &
+<6>ready: bench at 200 Hz
+$ service gw.conf          # a second instance
+<3>another instance is running
+exit 1
+$ echo 'sample_hz=oops' > gw.conf; pkill -HUP service
+<3>gw.conf:1: bad line
+<4>keeping the old configuration
+$ printf 'sample_hz=500\nname=bench\n' > gw.conf; pkill -HUP service
+<6>reloaded: bench at 500 Hz
+$ pkill service
+<6>stopping

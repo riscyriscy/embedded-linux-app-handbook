@@ -1,0 +1,8 @@
+$ ./build/ch14/loop
+tick (1)
+worker reports 1 results
+tick (1)
+worker reports 1 results
+tick (1)
+tick (1)
+got Terminated, leaving

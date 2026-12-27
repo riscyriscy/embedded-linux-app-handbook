@@ -1,0 +1,13 @@
+$ ./dispatch
+> status
+rate 10 Hz
+> rate 50
+ok
+> rate fast
+error: usage: rate HZ, 1 to 1000
+> rate
+error: usage: rate HZ, 1 to 1000
+> reboot
+error: unknown command 'reboot'
+> status
+rate 50 Hz

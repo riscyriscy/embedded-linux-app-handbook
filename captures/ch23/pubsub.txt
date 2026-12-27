@@ -1,0 +1,5 @@
+$ ./pubsub
+log: temperature 21000
+log: temperature 86000
+alarm: 86000 is above 80000
+led: link down

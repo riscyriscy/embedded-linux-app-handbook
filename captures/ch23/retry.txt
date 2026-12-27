@@ -1,0 +1,13 @@
+$ ./retry
+delays: 60 132 347 613 1264 1521 1220 ms
+   0 ms  called: failed breaker closed
+ 500 ms  called: failed breaker closed
+1000 ms  called: failed breaker open
+1500 ms  refused at once
+2000 ms  refused at once
+2500 ms  refused at once
+3000 ms  called: failed breaker open
+3500 ms  refused at once
+4000 ms  refused at once
+4500 ms  refused at once
+5000 ms  called: ok     breaker closed

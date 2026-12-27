@@ -1,0 +1,39 @@
+$ valgrind -q --leak-check=full /tmp/bugs overflow
+==17284== Invalid write of size 2
+==17284==    at 0x109214: overflow (bugs.c:8)
+==17284==    by 0x109305: main (bugs.c:34)
+==17284==  Address 0x4a7f048 is 0 bytes after a block of size 8 alloc'd
+==17284==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==17284==    by 0x1091FE: overflow (bugs.c:7)
+==17284==    by 0x109305: main (bugs.c:34)
+==17284== 
+==17284== Invalid read of size 1
+==17284==    at 0x484F234: strlen (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==17284==    by 0x48F19EC: puts (ioputs.c:35)
+==17284==    by 0x109225: overflow (bugs.c:9)
+==17284==    by 0x109305: main (bugs.c:34)
+==17284==  Address 0x4a7f048 is 0 bytes after a block of size 8 alloc'd
+==17284==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==17284==    by 0x1091FE: overflow (bugs.c:7)
+==17284==    by 0x109305: main (bugs.c:34)
+==17284== 
+==17284== Invalid read of size 1
+==17284==    at 0x48FF534: _IO_default_xsputn (genops.c:394)
+==17284==    by 0x48FF534: _IO_default_xsputn (genops.c:370)
+==17284==    by 0x48FD8B9: _IO_new_file_xsputn (fileops.c:1267)
+==17284==    by 0x48FD8B9: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1199)
+==17284==    by 0x48F1A4C: puts (ioputs.c:40)
+==17284==    by 0x109225: overflow (bugs.c:9)
+==17284==    by 0x109305: main (bugs.c:34)
+==17284==  Address 0x4a7f048 is 0 bytes after a block of size 8 alloc'd
+==17284==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==17284==    by 0x1091FE: overflow (bugs.c:7)
+==17284==    by 0x109305: main (bugs.c:34)
+==17284== 
+gateway-7
+$ valgrind -q --leak-check=full /tmp/bugs leak
+==17285== 12,800 bytes in 100 blocks are definitely lost in loss record 1 of 1
+==17285==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==17285==    by 0x1092A2: leak (bugs.c:24)
+==17285==    by 0x109364: main (bugs.c:38)
+==17285== 

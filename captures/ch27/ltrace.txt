@@ -1,0 +1,7 @@
+$ gcc -O1 -fno-builtin -Wl,-z,lazy -o /tmp/hello-lazy ch02/hello.c
+$ ltrace /tmp/hello-lazy 250
+uname(0x7fff4a001290)                            = 0
+strtol(0x7fff4a00383e, 0x7fff4a001288, 10, 0x7f6a11d1045b) = 250
+__printf_chk(2, 0x563cb3cd6016, 0x7fff4a001394, 250) = 31
+hello from x86_64, rate 250 Hz
++++ exited (status 0) +++

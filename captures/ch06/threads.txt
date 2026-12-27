@@ -1,0 +1,4 @@
+$ ./build/ch06/threads
+high on CPU 1
+low on CPU 0
+total 500000500000

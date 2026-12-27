@@ -1,0 +1,6 @@
+$ time /tmp/fast
+checksum b8d4f14e
+
+real	0m0.227s
+user	0m0.227s
+sys	0m0.000s

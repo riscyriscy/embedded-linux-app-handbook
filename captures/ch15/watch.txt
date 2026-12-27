@@ -1,0 +1,12 @@
+$ ./build/ch15/watch /data &
+$ echo rate=250 > /data/app.conf.tmp
+$ mv /data/app.conf.tmp /data/app.conf
+$ echo name=gw >> /data/app.conf
+$ rm /data/app.conf
+watching /data
+created              app.conf.tmp
+written and closed   app.conf.tmp
+moved from           app.conf.tmp (rename pair)
+moved to             app.conf (rename pair)
+written and closed   app.conf
+deleted              app.conf

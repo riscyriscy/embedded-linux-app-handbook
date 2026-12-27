@@ -1,0 +1,9 @@
+$ rm -rf /tmp/spool-demo
+$ ./spool
+link down: 4 waiting, 1 dropped
+restarted: 4 waiting
+sent: sample 2
+sent: sample 3
+sent: sample 4
+sent: sample 5
+link up: 0 waiting

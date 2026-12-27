@@ -1,0 +1,6 @@
+$ grep . /proc/sys/fs/mqueue/msg_max /proc/sys/fs/mqueue/msgsize_max /proc/sys/fs/mqueue/queues_max
+/proc/sys/fs/mqueue/msg_max:10
+/proc/sys/fs/mqueue/msgsize_max:8192
+/proc/sys/fs/mqueue/queues_max:256
+$ grep msgqueue /proc/self/limits
+Max msgqueue size         819200               819200               bytes     

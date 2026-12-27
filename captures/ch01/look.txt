@@ -1,0 +1,11 @@
+$ sleep 60 > /dev/null 2>&1 & p=$!; sleep 0.2; grep -E "^(Name|State|PPid|Threads|VmRSS|voluntary)" /proc/$p/status; ls -l /proc/$p/fd; kill $p
+Name:	sleep
+State:	S (sleeping)
+PPid:	15127
+VmRSS:	    1784 kB
+Threads:	1
+voluntary_ctxt_switches:	1
+total 0
+lr-x------ 1 root root 64 Dec 26 21:08 0 -> /dev/null
+l-wx------ 1 root root 64 Dec 26 21:08 1 -> /dev/null
+l-wx------ 1 root root 64 Dec 26 21:08 2 -> /dev/null

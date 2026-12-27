@@ -1,0 +1,6 @@
+$ systemd-socket-activate -l /tmp/act.sock ./build/ch18/activated & sleep 0.3; socat - UNIX-CONNECT:/tmp/act.sock; sleep 0.3; kill %1 2>/dev/null
+Listening on /tmp/act.sock as 3.
+Communication attempt on fd 3.
+Execing ./build/ch18/activated (./build/ch18/activated)
+served one client on descriptor 3
+hello from a socket activated service

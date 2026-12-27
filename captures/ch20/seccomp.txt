@@ -1,0 +1,4 @@
+$ ./build/ch20/seccomp
+socket: Operation not permitted
+execl: Operation not permitted
+write still works

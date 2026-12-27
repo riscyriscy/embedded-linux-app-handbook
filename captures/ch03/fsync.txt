@@ -1,0 +1,8 @@
+$ ./build/ch03/fsync_cost /var/tmp/records.bin
+1000 records of 64 bytes to /var/tmp/records.bin
+write only             0.2 ms
+write + fdatasync     78.9 ms
+$ ./build/ch03/fsync_cost /dev/shm/records.bin
+1000 records of 64 bytes to /dev/shm/records.bin
+write only             0.2 ms
+write + fdatasync      0.2 ms

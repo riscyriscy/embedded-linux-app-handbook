@@ -1,0 +1,10 @@
+$ ./options -vvf -i 250 temp pressure
+config=/etc/gateway.conf interval=250 foreground=1 verbose=2
+channel temp
+channel pressure
+$ ./options temp --interval=500 --verb
+config=/etc/gateway.conf interval=500 foreground=0 verbose=1
+channel temp
+$ ./options -- -v
+config=/etc/gateway.conf interval=1000 foreground=0 verbose=0
+channel -v

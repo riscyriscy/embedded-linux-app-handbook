@@ -1,0 +1,11 @@
+$ gdb -q -batch -ex run -ex bt -ex "frame 1" -ex "print found" /tmp/crash 2>&1 | grep -v -e libthread -e "debugging enabled" -e warning
+
+Program received signal SIGSEGV, Segmentation fault.
+0x000055555555515c in scale (r=0x0, factor=10) at ch25/crash.c:9
+9	    return r->value * factor;           /* r may be NULL */
+#0  0x000055555555515c in scale (r=0x0, factor=10) at ch25/crash.c:9
+#1  0x00005555555551db in report (table=0x555555557da0 <t>, n=2, wanted=3) at ch25/crash.c:18
+#2  0x00005555555551fe in main () at ch25/crash.c:25
+#1  0x00005555555551db in report (table=0x555555557da0 <t>, n=2, wanted=3) at ch25/crash.c:18
+18	    return scale(found, 10);
+$1 = (const struct reading *) 0x0

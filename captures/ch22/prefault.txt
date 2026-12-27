@@ -1,0 +1,4 @@
+$ build/ch22/prefault
+unprepared page faults in the critical section: 2021
+$ build/ch22/prefault prepare
+prepared   page faults in the critical section: 0

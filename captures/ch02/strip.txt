@@ -1,0 +1,5 @@
+$ aarch64-linux-gnu-objcopy --only-keep-debug hello hello.debug
+$ aarch64-linux-gnu-objcopy --strip-debug --add-gnu-debuglink=hello.debug hello
+$ stat -c "%8s %n" hello hello.debug
+   70688 hello
+   11224 hello.debug

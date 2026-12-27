@@ -1,0 +1,6 @@
+$ ./build/ch04/spawn
+true         exited with code 0
+exit 3       exited with code 3
+crash        killed by signal 11 (Segmentation fault)
+missing      exited with code 127
+spawn        exited with code 3

@@ -1,0 +1,5 @@
+$ ./build/ch07/counter
+no protection     3000549 of 4000000      1.0 ms
+mutex             4000000 of 4000000    277.2 ms
+atomic            4000000 of 4000000     73.3 ms
+local, then add   4000000 of 4000000      0.9 ms

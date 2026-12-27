@@ -1,0 +1,4 @@
+$ trace-cmd record -q -e sched:sched_switch -e sched:sched_wakeup -o /tmp/trace.dat build/ch22/inversion 2>&1
+trace-cmd: Operation not permitted
+  Can't enable ftrace
+$ trace-cmd report -i /tmp/trace.dat 2>/dev/null | grep -m8 -e "inversion"

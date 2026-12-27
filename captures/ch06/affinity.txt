@@ -1,0 +1,4 @@
+$ ./build/ch06/affinity
+thread pinned to CPU 0 runs on CPU 0, 1000 calls
+thread pinned to CPU 1 runs on CPU 1, 1001 calls
+main thread has made 1 call

@@ -1,0 +1,13 @@
+$ build/ch23/statemachine
+down       + link up   -> connecting
+    start a timer for 500 ms
+connecting + failed    -> backoff
+backoff    + timer     -> connecting
+    start a timer for 1000 ms
+connecting + failed    -> backoff
+backoff    + timer     -> connecting
+connecting + connected -> online
+online     ignores timer
+    start a timer for 500 ms
+online     + failed    -> backoff
+backoff    + link down -> down

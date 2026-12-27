@@ -1,0 +1,16 @@
+$ ch24/check-config.sh
+ok       CONFIG_POSIX_MQUEUE=y
+ok       CONFIG_INOTIFY_USER=y
+ok       CONFIG_EPOLL=y
+ok       CONFIG_TIMERFD=y
+ok       CONFIG_SIGNALFD=y
+ok       CONFIG_EVENTFD=y
+ok       CONFIG_FUTEX=y
+ok       CONFIG_UNIX=y
+ok       CONFIG_SHMEM=y
+ok       CONFIG_CGROUPS=y
+ok       CONFIG_SECCOMP_FILTER=y
+missing  CONFIG_PREEMPT_RT
+ok       CONFIG_WATCHDOG=y
+ok       CONFIG_FTRACE=y
+1 option(s) missing

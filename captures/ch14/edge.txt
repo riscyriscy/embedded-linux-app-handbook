@@ -1,0 +1,7 @@
+$ ./build/ch14/edge
+level wait 1: 1 event, read a
+level wait 2: 1 event, read b
+level wait 3: 1 event, read c
+edge  wait 1: 1 event, read a
+edge  wait 2: 0 event, read -
+edge  wait 3: 0 event, read -

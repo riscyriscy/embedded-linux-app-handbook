@@ -1,0 +1,6 @@
+$ valgrind --tool=massif --massif-out-file=/tmp/massif.out /tmp/bugs leak 2>/dev/null
+$ ms_print /tmp/massif.out | tail -4
+94.12% (12,672B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->94.12% (12,672B) 0x1092A2: leak (bugs.c:24)
+  ->94.12% (12,672B) 0x109364: main (bugs.c:38)
+    

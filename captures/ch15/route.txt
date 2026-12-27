@@ -1,0 +1,7 @@
+# unshare -n bash      (a private network namespace)
+# ./build/ch15/route &
+# ip link set lo up
+# ip link set lo down
+watching links
+lo is up
+lo is down

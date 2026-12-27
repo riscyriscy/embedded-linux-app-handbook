@@ -1,0 +1,3 @@
+$ ./build/ch11/shm_ring
+received 100000, missing 0, mean latency 23.3 us
+sent 100000, dropped 0

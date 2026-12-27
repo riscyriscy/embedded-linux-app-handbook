@@ -1,0 +1,11 @@
+$ head -3 /proc/meminfo
+MemTotal:        8216084 kB
+MemFree:         6822244 kB
+MemAvailable:    7786876 kB
+$ grep -E "^(Name|State|VmRSS|Threads)" /proc/self/status
+Name:	grep
+State:	R (running)
+VmRSS:	    1988 kB
+Threads:	1
+$ cat /sys/class/net/lo/mtu
+65536

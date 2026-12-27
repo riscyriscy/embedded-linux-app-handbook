@@ -1,0 +1,4 @@
+$ cyclictest -m -p 80 -t 2 -a -i 1000 -l 5000 -q
+# /dev/cpu_dma_latency set to 0us
+T: 0 (17111) P:80 I:1000 C:   5000 Min:      2 Act:   22 Avg:   43 Max:     838
+T: 1 (17112) P:80 I:1500 C:   3347 Min:     12 Act:   24 Avg:   48 Max:    1250

@@ -1,0 +1,6 @@
+$ ./build/ch15/uevent &
+$ echo change > /sys/class/net/lo/uevent
+listening
+event change@/devices/virtual/net/lo
+  ACTION=change
+  SUBSYSTEM=net

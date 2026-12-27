@@ -1,0 +1,12 @@
+$ busctl --user call org.example.Gateway /org/example/Gateway org.example.Gateway SetRate i 250
+i 250
+$ busctl --user call org.example.Gateway /org/example/Gateway org.example.Gateway SetRate i 5000
+Call failed: rate must be 1 to 1000
+$ busctl --user introspect org.example.Gateway /org/example/Gateway org.example.Gateway
+NAME                TYPE      SIGNATURE RESULT/VALUE FLAGS
+.SetRate            method    i         i            -
+.RateChanged        signal    i         -            -
+$ dbus-monitor --session "type='signal',interface='org.example.Gateway'"
+signal sender=:1.0 serial=3 path=/org/example/Gateway; interface=org.example.Gateway;
+    member=RateChanged
+   int32 250

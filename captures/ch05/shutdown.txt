@@ -1,0 +1,5 @@
+$ ./build/ch05/shutdown & p=$!; sleep 0.35; kill $p; wait $p; echo "exit status $?"
+running, pid 15356
+stop requested after 4 cycles, saving state
+done
+exit status 0

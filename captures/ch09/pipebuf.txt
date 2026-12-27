@@ -1,0 +1,4 @@
+$ ./build/ch09/pipebuf
+PIPE_BUF is 4096
+records of   4096 bytes: 0 torn
+records of  20000 bytes: 773 torn

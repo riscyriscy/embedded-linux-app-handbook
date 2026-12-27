@@ -1,0 +1,7 @@
+$ build/ch23/supervisor
+worker 1: crashing
+supervisor: restart in 100 ms
+worker 2: crashing
+supervisor: restart in 200 ms
+worker 3: finished its job
+supervisor: worker completed

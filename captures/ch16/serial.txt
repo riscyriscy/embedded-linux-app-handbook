@@ -1,0 +1,4 @@
+$ ./build/ch16/serial
+port /dev/pts/0 opened
+line: "OK 21.50"
+no complete line within 200 ms

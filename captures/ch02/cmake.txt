@@ -1,0 +1,9 @@
+$ cmake -S ch02 -B b-arm64 -DCMAKE_TOOLCHAIN_FILE=$PWD/ch02/aarch64.cmake | tail -3
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: .../b-arm64
+$ cmake --build b-arm64 2>&1 | grep -v "^\[ *0%" | tail -2
+[100%] Linking C executable hello
+[100%] Built target hello
+$ file -b b-arm64/hello | cut -d, -f1,2
+ELF 64-bit LSB pie executable, ARM aarch64

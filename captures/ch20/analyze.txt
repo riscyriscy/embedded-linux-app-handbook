@@ -1,0 +1,4 @@
+$ systemd-analyze security --offline=true gateway-acqd.service | tail -1
+→ Overall exposure level for gateway-acqd.service: 9.0 UNSAFE :-{
+$ systemd-analyze security --offline=true gateway-netd.service | tail -1
+→ Overall exposure level for gateway-netd.service: 2.3 OK :-)

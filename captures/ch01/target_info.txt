@@ -1,0 +1,8 @@
+$ ./build/ch01/target_info
+kernel     Linux 6.18.44-fc-v5705 (x86_64)
+C library  glibc 2.39
+CPUs       2 online
+page size  4096 bytes
+RAM        8023 MiB total, 6746 MiB free
+swap       0 MiB
+uptime     445 s

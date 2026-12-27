@@ -1,0 +1,6 @@
+$ ./build/ch04/cow
+parent, buffer not touched   rss   1456 kB  shared      0  private    148
+parent, buffer written       rss  67316 kB  shared      0  private  65688
+child, after fork            rss  66388 kB  shared  65644  private     40
+child, wrote half            rss  66772 kB  shared  32872  private  32812
+parent, child has exited     rss  67508 kB  shared      0  private  65688

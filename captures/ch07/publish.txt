@@ -1,0 +1,2 @@
+$ ./build/ch07/publish
+reader sees rate 200, limit 2000

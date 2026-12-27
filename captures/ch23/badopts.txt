@@ -1,0 +1,18 @@
+$ ./options -i 5s
+./options: bad interval '5s'
+Try './options --help'.
+$ ./options --speed
+./options: unrecognized option '--speed'
+Try './options --help'.
+$ ./options -c
+./options: option requires an argument -- 'c'
+Try './options --help'.
+$ echo $?
+64
+$ ./options --help
+Usage: ./options [options] [channel...]
+  -c, --config FILE   configuration file
+  -i, --interval MS   sampling interval, 10 to 60000
+  -f, --foreground    stay in the foreground
+  -v, --verbose       more messages; may be repeated
+  -h, --help          show this text and exit
