@@ -1,5 +1,5 @@
 [update]
-compatible=gateway-pi5
+compatible=gateway-board
 version=1.1
 
 [bundle]

@@ -11,21 +11,35 @@
 DAEMON=${DAEMON:-/usr/local/bin/acqd}
 PIDFILE=${PIDFILE:-/run/acqd.pid}
 
+# BusyBox start-stop-daemon has no --status and ignores --retry,
+# so the script looks at the process and waits for it itself.
+running() {
+    pid=$(cat "$PIDFILE" 2>/dev/null) || return 1
+    case $(readlink "/proc/$pid/exe") in  # also after an upgrade
+    "$DAEMON"|"$DAEMON (deleted)") return 0 ;;
+    esac
+    return 1
+}
+
 case "$1" in
 start)
     start-stop-daemon --start --background --make-pidfile \
         --pidfile "$PIDFILE" --exec "$DAEMON" && echo "started"
     ;;
 stop)
-    start-stop-daemon --stop --retry TERM/5/KILL/2 \
-        --pidfile "$PIDFILE" && rm -f "$PIDFILE" && echo "stopped"
+    if running; then
+        kill "$pid"
+        for i in 1 2 3 4 5; do running || break; sleep 1; done
+        running && kill -KILL "$pid"
+    fi
+    rm -f "$PIDFILE"
+    echo "stopped"
     ;;
 restart)
     "$0" stop; "$0" start
     ;;
 status)
-    start-stop-daemon --status --pidfile "$PIDFILE" &&
-        echo "running" || { echo "not running"; exit 3; }
+    if running; then echo "running"; else echo "not running"; exit 3; fi
     ;;
 *)
     echo "usage: $0 {start|stop|restart|status}"; exit 2

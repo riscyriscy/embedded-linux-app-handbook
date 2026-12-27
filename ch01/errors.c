@@ -15,6 +15,7 @@ int main(void)
     }
     /* [/open] */
 
+    /* [closed] */
     fd = CHECK(open("/dev/null", O_WRONLY));
     printf("/dev/null opened as descriptor %d\n", fd);
     CHECK(close(fd));
@@ -22,5 +23,6 @@ int main(void)
     ssize_t n = write(fd, "x", 1);          /* fd is closed now */
     if (n == -1)
         printf("write after close: %s\n", strerror(errno));
+    /* [/closed] */
     return 0;
 }

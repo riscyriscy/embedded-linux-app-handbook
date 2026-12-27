@@ -2,7 +2,7 @@ $ rauc bundle --cert=cert.pem --key=key.pem content gateway-1.1.raucb
 Creating 'verity' format bundle
 $ rauc info --keyring=cert.pem gateway-1.1.raucb
 Verified inline signature by 'CN = Gateway test signing'
-Compatible:     'gateway-pi5'
+Compatible:     'gateway-board'
 Version:        '1.1'
 Bundle Format:  verity
 $ rauc info --keyring=other.pem gateway-1.1.raucb

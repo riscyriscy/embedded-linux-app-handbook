@@ -4,7 +4,7 @@
 wait_s=${1:-60}
 
 samples() {
-    timeout 5 gwctl status | sed -n 's/^ok .*samples=\([0-9]*\).*/\1/p'
+    gwctl status | sed -n 's/^ok .*samples=\([0-9]*\).*/\1/p'
 }
 
 first=$(samples)
@@ -12,5 +12,8 @@ sleep "$wait_s"
 second=$(samples)
 
 [ -n "$first" ] && [ -n "$second" ] && [ "$second" -gt "$first" ] || exit 1
-systemctl is-active --quiet gateway-logd gateway-netd || exit 1
+# One name at a time: with two, is-active succeeds if either is running.
+for s in gateway-logd gateway-netd; do
+    systemctl is-active --quiet "$s" || exit 1
+done
 rauc status mark-good

@@ -1,7 +1,10 @@
 [Unit]
 Description=Confirm this system image once the gateway works
-Requires=gateway-acqd.service
+# Wants, not Requires: the check must run even if acqd fails to start.
+Wants=gateway-acqd.service
 After=gateway-acqd.service gateway-logd.service gateway-netd.service
+# An image that fails the check restarts, which costs it one attempt.
+FailureAction=reboot
 
 [Service]
 Type=oneshot
