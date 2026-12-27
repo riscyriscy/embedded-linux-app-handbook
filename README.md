@@ -11,14 +11,18 @@ printed in the book.
     make CC=aarch64-linux-gnu-gcc BUILD=build-arm64
 
 `ch08/bus_sdbus.c` needs the libsystemd development package and is skipped in
-the cross build. The three warnings from `ch25/bugs.c` are deliberate errors.
+the cross build. The two warnings from `ch25/bugs.c` are deliberate errors.
 
 ## Notes
 
 Some programs create objects in `/dev/shm`, `/dev/mqueue` and `/tmp`. The
 tracing scripts in `ch27/` and the privilege examples need root. The hardware
 examples in `ch16/` and `ch19/watchdog.c` need a board with the devices.
+The exception is `ch16/serial.c`, which needs no board, and `ch16/lines.c`, which
+needs only the module from https://github.com/freemed/tty0tty.
+The tracing example in `ch19/marker-trace.sh` changes the kernel's Ftrace settings.
 Opening the watchdog can reset the board.
 
-The captures were made on a virtual machine with two CPUs running Linux 6.18.
+The captures were made on a virtual machine with two CPUs running Linux 6.18,
+except `captures/ch16/tnt.txt` and `pace.txt`, made on Linux 7.0 under QEMU.
 None was made on a Raspberry Pi 5.

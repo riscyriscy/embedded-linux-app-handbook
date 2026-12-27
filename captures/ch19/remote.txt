@@ -1,0 +1,7 @@
+$ socat -u UDP4-RECVFROM:5514,fork STDOUT > /var/log/collector & sleep 0.2
+$ syslogd -R 127.0.0.1:5514 -L -O /var/log/messages; sleep 0.2
+$ logger -t gateway -p daemon.err "sensor failed"; sleep 0.2
+$ cat /var/log/collector
+<27>Dec 27 02:32:08 gateway: sensor failed
+$ tail -n 1 /var/log/messages
+Dec 27 02:32:08 gw1 daemon.err gateway: sensor failed

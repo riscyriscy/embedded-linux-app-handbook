@@ -1,0 +1,3 @@
+$ echo "<4>gateway: starting" > /dev/kmsg
+$ dmesg | tail -n 1
+[ 2300.300470] gateway: starting

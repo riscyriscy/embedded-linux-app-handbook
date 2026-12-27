@@ -1,0 +1,10 @@
+$ sh ch19/marker-trace.sh build/ch19/marker
+2234.715360: tracing_mark_write: cycle 1: read start
+2234.715371: sched_switch: prev_comm=marker prev_state=S ==> next_comm=swapper/0
+2234.717491: sched_switch: prev_comm=swapper/0 prev_state=R ==> next_comm=marker
+2234.717507: tracing_mark_write: cycle 1: read done
+2234.717508: tracing_mark_write: cycle 2: read start
+2234.717511: sched_switch: prev_comm=marker prev_state=S ==> next_comm=swapper/0
+2234.719602: sched_switch: prev_comm=swapper/0 prev_state=R ==> next_comm=marker
+2234.719614: tracing_mark_write: cycle 2: read done
+2234.719748: sched_switch: prev_comm=marker prev_state=Z ==> next_comm=swapper/0

@@ -1,0 +1,12 @@
+$ ./build/ch19/flight flight.txt; echo "exit status $?"
+bash: line 1:   217 Segmentation fault      ./build/ch19/flight flight.txt
+exit status 139
+$ wc -l flight.txt
+64 flight.txt
+$ tail -n 6 flight.txt
+2206.758022 sample a=170 b=21002
+2206.759094 sample a=171 b=21003
+2206.760168 sample a=172 b=21004
+2206.761240 sample a=173 b=21005
+2206.761240 sensor gone a=173 b=0
+2206.761273 fatal signal a=11 b=0

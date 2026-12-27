@@ -1,0 +1,7 @@
+$ syslogd -O /var/log/messages; sleep 0.2
+$ ./build/ch19/logdemo 2>/dev/null
+$ grep logdemo /var/log/messages
+Dec 27 02:36:15 gw1 daemon.info logdemo[15]: started, sample period 100 ms
+Dec 27 02:36:16 gw1 daemon.warn logdemo[15]: /dev/i2c-1 0x48: read failed: Remote I/O error
+Dec 27 02:36:16 gw1 daemon.warn logdemo[15]: /dev/i2c-1 0x48: read failed: Remote I/O error
+Dec 27 02:36:16 gw1 daemon.info logdemo[15]: stopping

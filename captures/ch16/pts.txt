@@ -1,0 +1,11 @@
+$ ./tty0tty/pts/tty0tty /tmp/ttyGW /tmp/ttySIM > /tmp/t0t.log &
+$ sleep 0.2; ls -l /tmp/ttyGW /tmp/ttySIM
+lrwxrwxrwx 1 root root 10 Dec 27 03:02 /tmp/ttyGW -> /dev/pts/0
+lrwxrwxrwx 1 root root 10 Dec 27 03:02 /tmp/ttySIM -> /dev/pts/1
+$ ./build/ch16/serial /tmp/ttyGW & sleep 0.3; printf 'OK 21.50\r\nERR' > /tmp/ttySIM; wait
+port /tmp/ttyGW opened
+line: "OK 21.50"
+no complete line within 1000 ms
+$ ./build/ch16/lines /tmp/ttyGW /tmp/ttySIM
+after open       TIOCMGET: Inappropriate ioctl for device
+$ pkill -x tty0tty

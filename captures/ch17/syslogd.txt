@@ -1,0 +1,14 @@
+$ syslogd -O /var/log/messages -s 2 -b 2
+$ for i in $(seq 1 90); do logger -t gateway "sample $i stored"; done; sleep 0.2
+$ ls -l /var/log/
+total 12
+-rw-r--r-- 1 root root 1102 Dec 27 02:31 messages
+-rw-r--r-- 1 root root 2088 Dec 27 02:31 messages.0
+-rw-r--r-- 1 root root 2086 Dec 27 02:31 messages.1
+$ tail -n 2 /var/log/messages
+Dec 27 02:31:48 gw1 user.notice gateway: sample 89 stored
+Dec 27 02:31:48 gw1 user.notice gateway: sample 90 stored
+$ killall syslogd; sleep 0.2; syslogd -C64
+$ logger -t gateway -p daemon.err "sensor failed"; sleep 0.2
+$ logread | tail -n 1
+Dec 27 02:31:48 gw1 daemon.err gateway: sensor failed

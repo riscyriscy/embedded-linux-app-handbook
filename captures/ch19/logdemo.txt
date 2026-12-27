@@ -1,0 +1,8 @@
+$ ./build/ch19/logdemo & sleep 0.25; kill -USR1 $!; sleep 0.2; kill -USR1 $!; wait
+  2381.500 <6> started, sample period 100 ms
+  2381.751 <7> logdemo.c:24: sample 3 raw=0x1903
+  2381.851 <7> logdemo.c:24: sample 4 raw=0x1904
+  2381.851 <4> /dev/i2c-1 0x48: read failed: Remote I/O error
+  2381.951 <7> logdemo.c:24: sample 5 raw=0x1905
+  2382.153 <4> /dev/i2c-1 0x48: read failed: Remote I/O error
+  2382.153 <6> stopping

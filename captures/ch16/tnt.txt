@@ -1,0 +1,13 @@
+# insmod tty0tty/module/tty0tty.ko
+# ls /dev/tnt*
+/dev/tnt0  /dev/tnt2  /dev/tnt4  /dev/tnt6
+/dev/tnt1  /dev/tnt3  /dev/tnt5  /dev/tnt7
+# ./build/ch16/serial /dev/tnt0 & sleep 0.3; printf "OK 21.50\r\nERR" > /dev/tnt1; wait
+port /dev/tnt0 opened
+line: "OK 21.50"
+no complete line within 1000 ms
+# ./build/ch16/lines /dev/tnt0 /dev/tnt1
+after open       CTS=0 DSR=0 CD=0
+DTR set          CTS=0 DSR=1 CD=1
+RTS set          CTS=1 DSR=1 CD=1
+DTR cleared      CTS=1 DSR=0 CD=0

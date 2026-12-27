@@ -1,0 +1,12 @@
+# cat /dev/tnt2 > /dev/null &
+# stty -F /dev/tnt3 9600; time head -c 960 /dev/zero > /dev/tnt3
+real	0m 1.01s
+user	0m 0.00s
+sys	0m 0.00s
+# stty -F /dev/tnt3 115200; time head -c 11520 /dev/zero > /dev/tnt3
+real	0m 1.01s
+user	0m 0.00s
+sys	0m 0.01s
+# timeout 3 sh -c "echo hello > /dev/tnt7"; echo "exit status $?"
+Terminated
+exit status 143

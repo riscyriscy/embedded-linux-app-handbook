@@ -48,9 +48,28 @@ static int read_line(int fd, char *out, size_t cap, int ms)
 }
 /* [/line] */
 
-/* A pseudo terminal stands in for the other end of the cable. */
-int main(void)
+/* [port] */
+/* Reads lines from a port named on the command line. */
+static int watch_port(const char *path)
 {
+    int fd = open_serial(path, B115200);
+    printf("port %s opened\n", path);
+    fflush(stdout);
+
+    char line[80];
+    while (read_line(fd, line, sizeof line, 1000) >= 0)
+        printf("line: \"%s\"\n", line);
+    printf("no complete line within 1000 ms\n");
+    return 0;
+}
+/* [/port] */
+
+/* With no argument, a pseudo terminal stands in for the other end. */
+int main(int argc, char **argv)
+{
+    if (argc > 1)
+        return watch_port(argv[1]);
+
     int master = CHECK(posix_openpt(O_RDWR | O_NOCTTY));
     CHECK(grantpt(master));
     CHECK(unlockpt(master));

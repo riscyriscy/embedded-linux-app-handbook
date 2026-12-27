@@ -1,0 +1,6 @@
+$ mkdir -p /tmp/case42; cp -r /run/log/journal/. /tmp/case42/
+$ journalctl -D /tmp/case42 -t logdemo -p warning -o short-monotonic --no-hostname
+[ 2382.549248] logdemo[41]: /dev/i2c-1 0x48: read failed: Remote I/O error
+[ 2382.856866] logdemo[41]: /dev/i2c-1 0x48: read failed: Remote I/O error
+$ journalctl --disk-usage
+Archived and active journals take up 8.0M in the file system.

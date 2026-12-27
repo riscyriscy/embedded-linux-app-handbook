@@ -1,0 +1,7 @@
+$ systemd-run -q --unit=plain $PWD/build/ch18/buffered
+$ sleep 0.5; systemctl stop plain; journalctl -u plain -t buffered -o cat
+stderr: cannot open /dev/i2c-1
+$ systemd-run -q --unit=linebuf $PWD/build/ch18/buffered fixed
+$ sleep 0.5; systemctl stop linebuf; journalctl -u linebuf -t buffered -o cat
+stdout: configuration loaded
+stderr: cannot open /dev/i2c-1

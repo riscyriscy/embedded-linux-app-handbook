@@ -1,0 +1,15 @@
+$ systemd-run -q --unit=gateway-logfile -p User=gateway -p LogsDirectory=gateway $PWD/build/ch17/logfile
+$ sleep 0.35; ls -l /var/log/gateway
+total 4
+-rw-r----- 1 gateway gateway 102 Dec 27 02:31 samples.log
+$ logrotate -f /etc/logrotate.d/gateway
+$ sleep 0.35; ls -l /var/log/gateway
+total 8
+-rw-r----- 1 gateway gateway 156 Dec 27 02:31 samples.log
+-rw-r----- 1 gateway gateway 102 Dec 27 02:31 samples.log.1
+$ cd /var/log/gateway; tail -n 2 samples.log.1; head -n 2 samples.log
+2026-12-27T02:31:36.536Z sample 2
+2026-12-27T02:31:36.636Z sample 3
+2026-12-27T02:31:36.707Z log reopened, 0 records lost
+2026-12-27T02:31:36.808Z sample 4
+$ systemctl stop gateway-logfile

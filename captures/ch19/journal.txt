@@ -1,0 +1,18 @@
+$ systemd-run -q --unit=logdemo $PWD/build/ch19/logdemo
+$ sleep 0.25; systemctl kill -s USR1 logdemo; sleep 0.2; systemctl kill -s USR1 logdemo; sleep 1
+$ journalctl -t logdemo -o short-monotonic --no-hostname
+[ 2382.190426] logdemo[41]: started, sample period 100 ms
+[ 2382.449169] logdemo[41]: logdemo.c:24: sample 3 raw=0x1903
+[ 2382.549248] logdemo[41]: logdemo.c:24: sample 4 raw=0x1904
+[ 2382.549248] logdemo[41]: /dev/i2c-1 0x48: read failed: Remote I/O error
+[ 2382.649482] logdemo[41]: logdemo.c:24: sample 5 raw=0x1905
+[ 2382.856866] logdemo[41]: /dev/i2c-1 0x48: read failed: Remote I/O error
+[ 2382.856866] logdemo[41]: stopping
+$ journalctl -t logdemo -p warning -o cat
+/dev/i2c-1 0x48: read failed: Remote I/O error
+/dev/i2c-1 0x48: read failed: Remote I/O error
+$ journalctl -t logdemo -n 1 -o json-pretty | grep -E "\"(MESSAGE|PRIORITY|_PID|_SYSTEMD_UNIT)\""
+	"_PID" : "41",
+	"_SYSTEMD_UNIT" : "logdemo.service",
+	"MESSAGE" : "stopping",
+	"PRIORITY" : "6",

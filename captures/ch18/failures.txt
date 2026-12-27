@@ -1,0 +1,19 @@
+$ for u in noexec nouser noready loop; do systemctl start $u 2>/dev/null; sleep 1; systemctl show $u -p Id -p Result -p ExecMainStatus | paste -sd" "; done; sleep 3
+Result=exit-code ExecMainStatus=203 Id=noexec.service
+Result=exit-code ExecMainStatus=217 Id=nouser.service
+Result=timeout ExecMainStatus=15 Id=noready.service
+Result=exit-code ExecMainStatus=1 Id=loop.service
+$ journalctl -u noexec -u nouser -o cat | grep status=
+noexec.service: Main process exited, code=exited, status=203/EXEC
+nouser.service: Main process exited, code=exited, status=217/USER
+$ journalctl -u noready -o cat | grep noready
+Starting noready.service...
+noready.service: start operation timed out. Terminating.
+noready.service: Failed with result 'timeout'.
+Failed to start noready.service.
+$ journalctl -u loop -o cat | tail -n 3
+loop.service: Start request repeated too quickly.
+loop.service: Failed with result 'exit-code'.
+Failed to start loop.service.
+$ systemd-analyze verify /tmp/sd/units/typo.service
+/tmp/sd/units/typo.service:2: Unknown key name 'Restrat' in section 'Service', ignoring.

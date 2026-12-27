@@ -1,0 +1,13 @@
+# /etc/logrotate.d/gateway
+/var/log/gateway/*.log {
+    size 64k
+    rotate 3
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 gateway gateway
+    postrotate
+        systemctl kill -s HUP gateway-logfile.service
+    endscript
+}
