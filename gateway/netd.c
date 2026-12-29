@@ -56,6 +56,12 @@ int main(int argc, char **argv)
     sigaction(SIGINT, &sa, NULL);
     signal(SIGPIPE, SIG_IGN);
 
+    struct in_addr checked;
+    if (inet_pton(AF_INET, ip, &checked) != 1) {
+        fprintf(stderr, "<3>%s: not an IPv4 address\n", ip);
+        return 78;                  /* configuration error */
+    }
+
     struct ring *r = gw_ring(GW_RING_NET);
     notify("READY=1");
 

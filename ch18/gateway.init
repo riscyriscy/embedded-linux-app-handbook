@@ -24,7 +24,8 @@ running() {
 case "$1" in
 start)
     start-stop-daemon --start --background --make-pidfile \
-        --pidfile "$PIDFILE" --exec "$DAEMON" && echo "started"
+        --pidfile "$PIDFILE" --chuid gateway \
+        --exec "$DAEMON" && echo "started"
     ;;
 stop)
     if running; then

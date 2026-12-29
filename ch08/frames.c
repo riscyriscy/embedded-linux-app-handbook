@@ -10,7 +10,7 @@ static void sender(int fd)
 {
     CHECK(frame_send(fd, 1, "temperature=21.5", 16));
 
-    struct frame_hdr h = { FRAME_MAGIC, 1, 2, 9 };
+    struct frame_hdr h = { FRAME_MAGIC, 1, htons(2), htonl(9) };
     const char *bytes = (const char *)&h;
     for (size_t i = 0; i < sizeof h; i += 3) {
         CHECK(write(fd, bytes + i, i + 3 <= sizeof h ? 3 : sizeof h - i));
