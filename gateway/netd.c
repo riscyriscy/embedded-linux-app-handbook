@@ -3,6 +3,7 @@
 #include <arpa/inet.h>
 #include <netinet/tcp.h>
 #include <signal.h>
+#include <sys/random.h>
 #include <sys/socket.h>
 #include <sys/time.h>
 #include "gw.h"
@@ -28,6 +29,25 @@ static int dial(const char *ip, int port)
     return fd;
 }
 
+/* [retry] */
+#define RETRY_FIRST_MS 1000u
+#define RETRY_MAX_MS   30000u
+
+/* Doubles the step and returns the time of the next attempt. */
+static uint64_t retry_time(unsigned *step_ms)
+{
+    *step_ms = *step_ms ? *step_ms * 2 : RETRY_FIRST_MS;
+    if (*step_ms > RETRY_MAX_MS)
+        *step_ms = RETRY_MAX_MS;
+    unsigned r = 0;
+    if (getrandom(&r, sizeof r, GRND_NONBLOCK) != (ssize_t)sizeof r)
+        r = 0;
+    /* between half the step and the whole step */
+    unsigned ms = *step_ms / 2 + r % (*step_ms / 2 + 1);
+    return gw_now_ns() + ms * 1000000ull;
+}
+/* [/retry] */
+
 int main(int argc, char **argv)
 {
     const char *ip = argc > 1 ? argv[1] : "127.0.0.1";
@@ -44,6 +64,8 @@ int main(int argc, char **argv)
     uint64_t window = gw_now_ns();
     int64_t sum = 0;
     unsigned count = 0, sent = 0, lost = 0;
+    unsigned step_ms = 0;               /* 0 while the link works */
+    uint64_t retry_at = 0;
     while (!stop) {
         struct timespec limit;
         clock_gettime(CLOCK_MONOTONIC, &limit);
@@ -59,12 +81,16 @@ int main(int argc, char **argv)
         char msg[96];
         int len = snprintf(msg, sizeof msg, "mean_milli_c=%lld n=%u",
                            (long long)(sum / count), count);
-        if (fd == -1)
-            fd = dial(ip, 5510);            /* try again each second */
+        int dialling = fd == -1 && gw_now_ns() >= retry_at;
+        if (dialling)
+            fd = dial(ip, 5510);
         if (fd != -1 && frame_send(fd, 2, msg, (uint32_t)len) == 0) {
             sent++;
+            step_ms = 0;
         } else {
             lost++;
+            if (dialling || fd != -1)       /* an attempt failed */
+                retry_at = retry_time(&step_ms);
             if (fd != -1)
                 close(fd);
             fd = -1;

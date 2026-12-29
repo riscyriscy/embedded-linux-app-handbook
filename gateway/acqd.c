@@ -39,6 +39,48 @@ static int take_sample(struct sensor *sensor, struct ring *log_ring,
 /* [/sample] */
 
 /* [control] */
+struct server {
+    int timer;
+    struct ring *log_ring, *net_ring;
+};
+
+/* A command returns NULL for the status line, or the error to send. */
+static const char *do_status(struct server *s, const char *arg)
+{
+    (void)s;
+    return *arg ? "error unknown command" : NULL;
+}
+
+static const char *do_rate(struct server *s, const char *arg)
+{
+    char *end;
+    long hz = strtol(arg, &end, 10);
+    if (end == arg || *end != '\0' || hz < 1 || hz > 1000)
+        return "error rate is 1 to 1000";
+    set_rate(s->timer, (int)hz);
+    return NULL;
+}
+
+static const struct command {
+    const char *name;
+    const char *(*run)(struct server *s, const char *arg);
+} commands[] = {
+    { "status", do_status },
+    { "rate",   do_rate },
+};
+
+/* The name ends at a space or at the end; the rest is the argument. */
+static const char *dispatch(struct server *s, const char *req)
+{
+    for (size_t i = 0; i < sizeof commands / sizeof commands[0]; i++) {
+        size_t len = strlen(commands[i].name);
+        if (strncmp(req, commands[i].name, len) == 0 &&
+            (req[len] == '\0' || req[len] == ' '))
+            return commands[i].run(s, req + len);
+    }
+    return "error unknown command";
+}
+
 static void control(int lfd, int timer, struct ring *a, struct ring *b)
 {
     int c = accept4(lfd, NULL, NULL, SOCK_CLOEXEC);
@@ -50,17 +92,8 @@ static void control(int lfd, int timer, struct ring *a, struct ring *b)
     ssize_t n = recv(c, req, sizeof req - 1, 0);
     if (n > 0) {
         req[n] = '\0';
-        const char *bad = NULL;
-        if (strncmp(req, "rate ", 5) == 0) {
-            char *end;
-            long hz = strtol(req + 5, &end, 10);
-            if (end != req + 5 && *end == '\0' && hz >= 1 && hz <= 1000)
-                set_rate(timer, (int)hz);
-            else
-                bad = "error rate is 1 to 1000";
-        } else if (strcmp(req, "status") != 0) {
-            bad = "error unknown command";
-        }
+        struct server s = { timer, a, b };
+        const char *bad = dispatch(&s, req);
         if (bad)
             snprintf(rsp, sizeof rsp, "%s", bad);
         else
