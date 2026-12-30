@@ -60,7 +60,7 @@ static void serve(void)
         char req[128], rsp[160];
         ssize_t n = recv(c, req, sizeof req - 1, 0);
         if (n > 0) {
-            req[n] = '\0';
+            req[n - (req[n - 1] == '\n')] = '\0';     /* drop a typed newline */
             int v;
             if (strcmp(req, "status") == 0)
                 snprintf(rsp, sizeof rsp, "ok rate=%d", rate);

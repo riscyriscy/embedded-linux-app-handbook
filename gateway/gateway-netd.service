@@ -9,7 +9,7 @@ ExecStart=/usr/local/bin/netd 192.0.2.10
 User=gateway
 Group=gateway
 Restart=on-failure
-
+RestartPreventExitStatus=78
 # Hardening
 NoNewPrivileges=yes
 ProtectSystem=strict

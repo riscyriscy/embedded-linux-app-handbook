@@ -91,7 +91,7 @@ static void control(int lfd, int timer, struct ring *a, struct ring *b)
     char req[64], rsp[160];
     ssize_t n = recv(c, req, sizeof req - 1, 0);
     if (n > 0) {
-        req[n] = '\0';
+        req[n - (req[n - 1] == '\n')] = '\0';     /* drop a typed newline */
         struct server s = { timer, a, b };
         const char *bad = dispatch(&s, req);
         if (bad)
