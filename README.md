@@ -12,6 +12,13 @@ install rules that the recipe and the package use.
     make
     make CC=aarch64-linux-gnu-gcc BUILD=build-arm64
 
+`ch08/json/json_frame.c` uses the cJSON library (`sudo apt install libcjson-dev`).
+`make` does not build it. From the top of the repository:
+
+    mkdir -p build/ch08
+    gcc -std=gnu17 -Wall -Wextra -O2 -g -o build/ch08/json_frame \
+        ch08/json/json_frame.c -lcjson
+
 `ch19/logdemo` is built from two files, `logdemo.c` and `log.c`.
 `ch08/bus_sdbus.c` needs the libsystemd development package and is skipped in
 the cross build. The two warnings from `ch25/bugs.c` are deliberate errors.

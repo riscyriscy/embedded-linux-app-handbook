@@ -1,0 +1,18 @@
+$ gcc -std=gnu17 -Wall -Wextra -O2 -g -o build/ch08/json_frame ch08/json/json_frame.c -lcjson
+$ ./build/ch08/json_frame
+rx: {"cmd":"set_period","period_ms":250}
+  result: accepted
+  heap: 6 allocations, 220 bytes
+rx: {"cmd":"set_period","period_ms":2
+  result: not a complete JSON text
+rx: {"cmd":"set_period","period_ms":"fast"}
+  result: period_ms is not a number
+rx: {"cmd":"set_period","period_ms":99999999999}
+  result: period_ms is not a whole number from 10 to 10000
+rx: {"cmd":"reboot"}
+  result: unknown command
+rx: {"cmd":"set_period","period_ms":500}{
+  result: text after the JSON value
+tx: {"device":"node7","period_ms":250}
+24 byte buffer: the reply does not fit
+device name with quotes: {"device":"pump \"A\"","period_ms":250}
